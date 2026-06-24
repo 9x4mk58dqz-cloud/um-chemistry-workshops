@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UM Chemistry Workshop Program</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="header-text">
+          <h1>UM Chemistry Workshop Program</h1>
+          <p class="header-sub">Peer-Led Learning · University of Miami</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB NAV -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="schedule">Schedule &amp; Locations</button>
+      <button class="tab-btn" data-tab="team">Team &amp; About Us</button>
+      <button class="tab-btn" data-tab="applications">Applications</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="tab-content">
+
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-panel active">
+
+      <!-- WORKSHOP TRACKER / CALENDAR -->
+      <div class="tracker-section">
+        <h3 class="section-title">
+          <span class="dot live"></span> Workshop Tracker
+        </h3>
+        <p class="tracker-note">Weekly workshop calendar — updated each semester by the coordinator.</p>
+        <div id="weekly-calendar">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="quick-links">
+        <a href="#" class="quick-card" onclick="switchTab('schedule')">Find a Workshop</a>
+        <a href="#" class="quick-card" onclick="switchTab('team')">Meet the Team</a>
+        <a href="#" class="quick-card" onclick="switchTab('applications')">Apply to Lead</a>
+      </div>
+    </section>
+
+    <!-- SCHEDULE & LOCATIONS TAB -->
+    <section id="tab-schedule" class="tab-panel">
+      <h2 class="page-title">Schedule &amp; Locations</h2>
+
+      <div class="content-block">
+        <h3>Weekly Schedule</h3>
+        <p>The full workshop schedule will be posted here at the start of each semester.</p>
+        <div class="placeholder-img schedule-placeholder">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <rect width="400" height="220" rx="8" fill="#f0f4f0"/>
+            <rect x="20" y="20" width="360" height="30" rx="4" fill="#005030" opacity="0.15"/>
+            <text x="200" y="40" text-anchor="middle" font-size="14" fill="#005030" font-family="sans-serif" font-weight="bold">Workshop Schedule — Fall 2026</text>
+            <rect x="20" y="65" width="80" height="20" rx="3" fill="#005030" opacity="0.2"/>
+            <rect x="110" y="65" width="80" height="20" rx="3" fill="#005030" opacity="0.2"/>
+            <rect x="200" y="65" width="80" height="20" rx="3" fill="#005030" opacity="0.2"/>
+            <rect x="290" y="65" width="90" height="20" rx="3" fill="#005030" opacity="0.2"/>
+            <rect x="20" y="100" width="80" height="15" rx="3" fill="#F47321" opacity="0.3"/>
+            <rect x="110" y="100" width="80" height="15" rx="3" fill="#F47321" opacity="0.2"/>
+            <rect x="290" y="100" width="90" height="15" rx="3" fill="#F47321" opacity="0.3"/>
+            <rect x="20" y="130" width="80" height="15" rx="3" fill="#F47321" opacity="0.2"/>
+            <rect x="200" y="130" width="80" height="15" rx="3" fill="#F47321" opacity="0.3"/>
+            <text x="200" y="185" text-anchor="middle" font-size="12" fill="#888" font-family="sans-serif">[Schedule image will be placed here]</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Workshop Locations</h3>
+        <p>Click a pin on the map to see photos and details about each workshop location on campus.</p>
+        <div id="campus-map"></div>
+        <!-- Location cards -->
+        <div class="location-grid">
+          <div class="location-card">
+            <div class="loc-photo-placeholder"></div>
+            <div class="loc-info">
+              <strong>Cox Science Building</strong>
+              <p>Chemistry Resources Center (CRC)</p>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="loc-photo-placeholder"></div>
+            <div class="loc-info">
+              <strong>Camner Tutoring Center</strong>
+              <p>Academic Resource Center</p>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="loc-photo-placeholder"></div>
+            <div class="loc-info">
+              <strong>Lakeside Village</strong>
+              <p>Building A Lobby</p>
+            </div>
+          </div>
+          <div class="location-card">
+            <div class="loc-photo-placeholder"></div>
+            <div class="loc-info">
+              <strong>Centennial &amp; Ibis</strong>
+              <p>Dormitory Study Rooms <span class="loc-pending">(pending confirmation)</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM & ABOUT US TAB -->
+    <section id="tab-team" class="tab-panel">
+      <h2 class="page-title">Team &amp; About Us</h2>
+
+      <!-- MISSION -->
+      <div class="content-block">
+        <h3>Our Mission</h3>
+        <p>
+          The University's Chemistry Workshop Program exists not to replace attending lectures and
+          faithful study, but as a resource to refine your knowledge as you progress through the
+          curriculum. Workshops use peer-led learning (PLL) through a problem-based approach —
+          helping complex questions that might seem daunting on an exam feel accessible when tackled
+          in a group setting with peers.
+        </p>
+        <p>
+          The program is ever-changing and always looking for new ways to grow and new members to
+          join our team. For any questions or concerns, please reach out to
+          <a href="mailto:orgoworkshops@gmail.com">orgoworkshops@gmail.com</a>.
+        </p>
+        <p class="mission-sign">We hope you enjoy workshops as much as we all do!</p>
+      </div>
+
+      <!-- LEADERS BY COURSE — populated by script.js -->
+      <div class="content-block">
+        <h3 class="section-title">Workshop Leaders</h3>
+
+        <div class="course-group">
+          <h4 class="course-label chm121">CHM 121 — General Chemistry</h4>
+          <div class="leader-grid" id="leaders-chm121"></div>
+        </div>
+
+        <div class="course-group">
+          <h4 class="course-label chm221">CHM 221 — Organic Chemistry I</h4>
+          <div class="leader-grid" id="leaders-chm221"></div>
+        </div>
+
+        <div class="course-group">
+          <h4 class="course-label chm222">CHM 222 — Organic Chemistry II</h4>
+          <div class="leader-grid" id="leaders-chm222"></div>
+        </div>
+      </div>
+
+      <!-- COORDINATOR SECTION -->
+      <div class="content-block">
+        <h3 class="section-title">Program Coordinator</h3>
+        <div class="coordinator-card">
+          <img class="coord-photo" src="images/noah.jpg" alt="Noah Kohn" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
+          <div class="coord-photo-placeholder" style="display:none;"></div>
+          <div class="coord-info">
+            <h4>Noah Kohn</h4>
+            <p class="coord-role">Organic Chemistry Coordinator</p>
+            <p>Dallas, TX &nbsp;·&nbsp; Classics &amp; Biochemistry and Molecular Biology</p>
+            <p>When he's not coordinating workshops, Noah can be found fly fishing, watching sports, or spending time outdoors with family and friends.</p>
+            <p class="coord-contact">orgoworkshops@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS TAB -->
+    <section id="tab-applications" class="tab-panel">
+      <h2 class="page-title">Applications</h2>
+
+      <!-- STATUS BANNER -->
+      <div class="app-status closed">
+        <span class="status-dot"></span>
+        <span class="status-text">Applications are currently <strong>CLOSED</strong></span>
+      </div>
+      <!-- To show open: change class to "app-status open" and update text -->
+
+      <div class="content-block">
+        <h3>How It Works</h3>
+        <p>
+          Workshop leader applications open at the end of each semester and operate on a by-need basis —
+          openings aren't always available for all three chemistry courses, so we encourage you to reach
+          out to the coordinators for current availability before applying.
+        </p>
+        <p>
+          The process begins with an application, which can be found via the button below when open.
+          After submitting, you'll be contacted by a coordinator to schedule an interview. Interviews are
+          formatted as a <em>mock workshop</em>, giving our faculty and coordinators a chance to evaluate
+          your ability to guide a group through problem-solving. All candidates will be notified of the
+          decision following the interview.
+        </p>
+        <p>
+          The program is competitive, and a number of our current leaders applied more than once before
+          being selected. We strongly encourage you not to get discouraged — persistence is something we
+          genuinely respect here. Feel free to reach out with any questions at
+          <a href="mailto:orgoworkshops@gmail.com">orgoworkshops@gmail.com</a>.
+        </p>
+        <p class="app-signoff">— Noah Kohn, Organic Chemistry Coordinator</p>
+      </div>
+
+      <div class="content-block apply-cta">
+        <a href="#" class="apply-btn" id="apply-btn">Apply Now →</a>
+        <p class="apply-note">Link will be active when applications open.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Chemistry Workshops &nbsp;·&nbsp; <a href="mailto:">Contact the Coordinators</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
